@@ -23,8 +23,8 @@ const { t } = Astro.props;
         class="manifesto__avatar"
         src="/images/sandrita-avatar.jpg"
         alt={t.manifesto.portraitAlt}
-        width="360"
-        height="450"
+        width="460"
+        height="575"
         loading="lazy"
         decoding="async"
       />
@@ -86,11 +86,11 @@ const { t } = Astro.props;
 
   .manifesto__avatar {
     display: block;
-    width: clamp(96px, 10vw, 132px);
+    width: clamp(150px, 16vw, 230px);
     aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: 50% 50%;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
     border: 1px solid rgba(20, 16, 13, 0.32);
     box-shadow: 0 18px 32px -26px rgba(20, 16, 13, 0.95);
     filter: saturate(0.92);

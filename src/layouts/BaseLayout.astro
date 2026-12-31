@@ -1,0 +1,77 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/inter/index.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getSite, type Locale } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getSite(locale);
+const other: Locale = locale === 'es' ? 'en' : 'es';
+const otherHref = other === 'es' ? '/' : '/en/';
+const currentHref = locale === 'es' ? '/' : '/en/';
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="author" content="Sandra Huenumán León" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={new URL(currentHref, Astro.site)} />
+    <link rel="alternate" hreflang={locale} href={new URL(currentHref, Astro.site)} />
+    <link rel="alternate" hreflang={other} href={new URL(otherHref, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:image" content={new URL('/images/sandrita.jpg', Astro.site)} />
+    <meta property="og:locale" content={locale === 'es' ? 'es_CL' : 'en_US'} />
+    <meta name="theme-color" content="#14100d" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.nav.skip}</a>
+    <Header locale={locale} t={t} other={other} otherHref={otherHref} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer locale={locale} t={t} />
+
+    <script>
+      // Scroll reveal
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets = document.querySelectorAll('[data-reveal]');
+      if (reduce || !('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -10% 0px', threshold: 0.08 },
+        );
+        targets.forEach((el) => io.observe(el));
+      }
+
+      // Header density on scroll
+      const header = document.querySelector('[data-header]');
+      if (header) {
+        const onScroll = () => header.classList.toggle('is-stuck', window.scrollY > 24);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+    </script>
+  </body>
+</html>

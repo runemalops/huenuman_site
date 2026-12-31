@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import Gallery from '../components/Gallery.astro';
+import Symbolism from '../components/Symbolism.astro';
+import Craft from '../components/Craft.astro';
+import Pride from '../components/Pride.astro';
+import { getSite } from '../i18n/content';
+
+const locale = 'es' as const;
+const t = getSite(locale);
+---
+
+<BaseLayout locale={locale}>
+  <Hero t={t} />
+  <Manifesto t={t} />
+  <Gallery t={t} locale={locale} />
+  <Symbolism t={t} locale={locale} />
+  <Craft t={t} />
+  <Pride t={t} />
+</BaseLayout>

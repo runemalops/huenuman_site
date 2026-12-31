@@ -50,7 +50,7 @@ src/
   pages/index.astro      # Spanish  /
   pages/en/index.astro   # English  /en/
   styles/global.css      # design tokens + primitives
-public/images/           # photographs from the original site
+public/images/           # photographs from the original site + Sandra's portrait (Sandrita)
 ```
 
 ## Content

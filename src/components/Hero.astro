@@ -45,17 +45,17 @@ const { t } = Astro.props;
     <figure class="hero__figure" data-reveal style="--delay:300ms">
       <div class="hero__frame">
         <img
-          src="/images/galeria/01.jpg"
+          src="/images/sandrita.jpg"
           alt={t.hero.imageAlt}
           width="1080"
-          height="1080"
+          height="831"
           loading="eager"
           decoding="async"
         />
       </div>
       <figcaption class="hero__caption">
         <span class="hero__dot" aria-hidden="true"></span>
-        Plata · Cobre · Fieltro
+        {t.hero.caption}
       </figcaption>
     </figure>
   </div>
@@ -170,7 +170,7 @@ const { t } = Astro.props;
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    object-position: 50% 40%;
+    object-position: 38% 50%;
     filter: saturate(0.9);
   }
 

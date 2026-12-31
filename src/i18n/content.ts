@@ -52,6 +52,7 @@ export interface Site {
     ctaContact: string;
     scroll: string;
     imageAlt: string;
+    caption: string;
   };
   manifesto: {
     label: string;
@@ -60,6 +61,7 @@ export interface Site {
     body: string[];
     coop: string;
     sign: string;
+    portraitAlt: string;
   };
   gallery: {
     label: string;
@@ -278,8 +280,12 @@ const shared = {
     ctaContact: { es: 'Escribir a Sandra', en: 'Write to Sandra' },
     scroll: { es: 'Desliza', en: 'Scroll' },
     imageAlt: {
-      es: 'Colgantes y sortijas de plata con el gemil, junto a las tarjetas de Huenuman',
-      en: 'Silver pendants and rings with the gemil, next to Huenuman cards',
+      es: 'Retrato de Sandra Huenumán León, orfebre Mapuche, en su taller',
+      en: 'Portrait of Sandra Huenumán León, Mapuche silversmith, in her workshop',
+    },
+    caption: {
+      es: 'Sandra Huenumán León · Orfebre',
+      en: 'Sandra Huenumán León · Silversmith',
     },
   },
   manifesto: {
@@ -307,6 +313,10 @@ const shared = {
       en: 'Founding member of Kumelka, work cooperative of Mapuche artists.',
     },
     sign: { es: 'Orfebre · Santiago de Chile', en: 'Silversmith · Santiago de Chile' },
+    portraitAlt: {
+      es: 'Sandra Huenumán León, orfebre Mapuche, con un anillo de plata de su autoría',
+      en: 'Sandra Huenumán León, Mapuche silversmith, wearing a silver ring of her own making',
+    },
   },
   gallery: {
     label: { es: 'Galería', en: 'Gallery' },

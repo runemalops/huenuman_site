@@ -280,12 +280,12 @@ const shared = {
     ctaContact: { es: 'Escribir a Sandra', en: 'Write to Sandra' },
     scroll: { es: 'Desliza', en: 'Scroll' },
     imageAlt: {
-      es: 'Retrato de Sandra Huenumán León, orfebre Mapuche, en su taller',
-      en: 'Portrait of Sandra Huenumán León, Mapuche silversmith, in her workshop',
+      es: 'Colgantes y sortijas de plata con el gemil, junto a las tarjetas de Huenuman',
+      en: 'Silver pendants and rings with the gemil, next to Huenuman cards',
     },
     caption: {
-      es: 'Sandra Huenumán León · Orfebre',
-      en: 'Sandra Huenumán León · Silversmith',
+      es: 'Plata · Cobre · Fieltro',
+      en: 'Silver · Copper · Felt',
     },
   },
   manifesto: {
@@ -420,6 +420,7 @@ export function getSite(locale: Locale): Site {
       body: shared.manifesto.body[locale],
       coop: shared.manifesto.coop[locale],
       sign: shared.manifesto.sign[locale],
+      portraitAlt: shared.manifesto.portraitAlt[locale],
     },
     gallery: pick(locale, shared.gallery),
     symbolism: pick(locale, shared.symbolism),

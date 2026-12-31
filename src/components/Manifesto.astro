@@ -1,0 +1,178 @@
+---
+import type { Site } from '../i18n/content';
+
+interface Props {
+  t: Site;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="section section--paper manifesto" id="orfebre" aria-labelledby="orfebre-title">
+  <svg class="manifesto__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <path
+      d="M16 4 H24 V10 H30 V16 H36 V24 H30 V30 H24 V36 H16 V30 H10 V24 H4 V16 H10 V10 H16 Z"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="0.6"></path>
+  </svg>
+
+  <div class="shell manifesto__grid">
+    <header class="manifesto__head" data-reveal>
+      <p class="eyebrow">{t.manifesto.label}</p>
+      <h2 class="display" id="orfebre-title">{t.manifesto.heading}</h2>
+      <p class="manifesto__sign">{t.manifesto.sign}</p>
+      <hr class="rule" />
+    </header>
+
+    <div class="manifesto__body">
+      <blockquote class="manifesto__quote" data-reveal>
+        <span class="manifesto__glyph" aria-hidden="true">“</span>
+        {t.manifesto.quote}
+      </blockquote>
+
+      {
+        t.manifesto.body.map((p, i) => (
+          <p class="manifesto__p" data-reveal style={`--delay:${120 + i * 90}ms`}>
+            {p}
+          </p>
+        ))
+      }
+
+      <p class="manifesto__coop" data-reveal style="--delay:340ms">
+        <span class="manifesto__coop-mark" aria-hidden="true"></span>
+        {t.manifesto.coop}
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .manifesto {
+    overflow: hidden;
+  }
+
+  .manifesto__mark {
+    position: absolute;
+    right: -6vw;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(46vw, 560px);
+    color: rgba(20, 16, 13, 0.1);
+    pointer-events: none;
+  }
+
+  .manifesto__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    position: relative;
+    z-index: 1;
+  }
+
+  .manifesto__head h2 {
+    font-size: var(--step-3);
+    margin-bottom: 0.5rem;
+  }
+
+  .manifesto__sign {
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--cochineal);
+    font-weight: 600;
+    margin: 0 0 1.5rem;
+  }
+
+  .manifesto__quote {
+    position: relative;
+    margin: 0 0 clamp(1.6rem, 3vw, 2.4rem);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-variation-settings: 'SOFT' 60, 'WONK' 1, 'opsz' 72;
+    font-size: var(--step-3);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-wrap: balance;
+    padding-left: 0.1em;
+  }
+
+  .manifesto__glyph {
+    position: absolute;
+    left: -0.5em;
+    top: -0.36em;
+    font-size: 1.9em;
+    color: var(--cochineal);
+    opacity: 0.85;
+    line-height: 1;
+  }
+
+  .manifesto__p {
+    max-width: var(--measure);
+    margin: 0 0 1.15rem;
+    color: rgba(20, 16, 13, 0.82);
+  }
+
+  .manifesto__coop {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin: clamp(1.8rem, 4vw, 2.6rem) 0 0;
+    padding: 1.1rem 1.3rem;
+    background: rgba(169, 47, 36, 0.07);
+    border-left: 3px solid var(--cochineal);
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: rgba(20, 16, 13, 0.9);
+    max-width: 52ch;
+  }
+
+  .manifesto__coop-mark {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin-top: 0.35em;
+    background: var(--cochineal);
+    clip-path: polygon(
+      35% 0,
+      65% 0,
+      65% 25%,
+      85% 25%,
+      85% 40%,
+      100% 40%,
+      100% 60%,
+      85% 60%,
+      85% 75%,
+      65% 75%,
+      65% 100%,
+      35% 100%,
+      35% 75%,
+      15% 75%,
+      15% 60%,
+      0 60%,
+      0 40%,
+      15% 40%,
+      15% 25%,
+      35% 25%
+    );
+  }
+
+  @media (max-width: 900px) {
+    .manifesto__grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .manifesto__mark {
+      width: 70vw;
+      right: -20vw;
+      top: 12%;
+      transform: none;
+      opacity: 0.7;
+    }
+    .manifesto__glyph {
+      left: -0.25em;
+    }
+  }
+</style>

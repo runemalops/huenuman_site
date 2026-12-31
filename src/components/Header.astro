@@ -1,0 +1,315 @@
+---
+import type { Locale, Site } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+  t: Site;
+  other: Locale;
+  otherHref: string;
+}
+
+const { locale, t, other, otherHref } = Astro.props;
+
+const links = [
+  { href: '#orfebre', label: t.nav.oficio },
+  { href: '#galeria', label: t.nav.gallery },
+  { href: '#simbologia', label: t.nav.symbolism },
+  { href: '#oficio', label: t.nav.craft },
+  { href: '#contacto', label: t.nav.contact },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="shell bar">
+    <a class="brand" href={locale === 'es' ? '/' : '/en/'} aria-label="Huenuman">
+      <img src="/images/logo-huenuman.jpg" alt="Huenuman — Orfebrería Mapuche Contemporánea" width="180" height="67" />
+    </a>
+
+    <nav class="nav" id="main-nav" aria-label={locale === 'es' ? 'Principal' : 'Main'}>
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="tools">
+      <a class="lang" href={otherHref} hreflang={other} lang={other}>
+        <span class="lang__full">{other === 'es' ? 'ES' : 'EN'}</span>
+        <span class="visually-hidden">{t.nav.langSwitch}</span>
+      </a>
+      <a
+        class="burger"
+        href="#menu"
+        aria-label={locale === 'es' ? 'Abrir menú' : 'Open menu'}
+        aria-expanded="false"
+        aria-controls="main-nav"
+        data-burger
+        data-open-label={locale === 'es' ? 'Abrir menú' : 'Open menu'}
+        data-close-label={locale === 'es' ? 'Cerrar menú' : 'Close menu'}
+      >
+        <span></span><span></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    padding-block: 0.75rem;
+    transition:
+      background 0.4s var(--ease-out),
+      padding 0.4s var(--ease-out),
+      box-shadow 0.4s var(--ease-out);
+    background: linear-gradient(180deg, rgba(20, 16, 13, 0.85), rgba(20, 16, 13, 0));
+  }
+
+  .site-header.is-stuck {
+    background: rgba(20, 16, 13, 0.92);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    padding-block: 0.45rem;
+    box-shadow: 0 1px 0 rgba(243, 236, 225, 0.12);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 2rem);
+  }
+
+  .brand {
+    display: block;
+    background: var(--paper);
+    padding: 0.3rem 0.55rem;
+    border: 1px solid rgba(20, 16, 13, 0.15);
+    box-shadow: 0 10px 26px -18px rgba(0, 0, 0, 0.9);
+    flex: none;
+  }
+
+  .brand img {
+    height: 40px;
+    width: auto;
+    mix-blend-mode: multiply;
+  }
+
+  .nav {
+    margin-left: auto;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: clamp(0.9rem, 1.8vw, 1.9rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav a {
+    text-decoration: none;
+    font-size: var(--step--1);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    opacity: 0.78;
+    position: relative;
+    padding-block: 0.35rem;
+    transition: opacity 0.25s var(--ease-out);
+  }
+
+  .nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--copper-hi);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .nav a:hover {
+    opacity: 1;
+  }
+
+  .nav a:hover::after,
+  .nav a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: none;
+  }
+
+  .lang {
+    display: grid;
+    place-items: center;
+    min-width: 46px;
+    height: 42px;
+    padding-inline: 0.7rem;
+    border: 1px solid rgba(243, 236, 225, 0.4);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    transition:
+      background 0.3s var(--ease-out),
+      color 0.3s var(--ease-out),
+      border-color 0.3s var(--ease-out);
+  }
+
+  .lang:hover {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+
+  .burger {
+    display: none;
+    width: 46px;
+    height: 42px;
+    place-items: center;
+    gap: 5px;
+    flex-direction: column;
+    border: 1px solid rgba(243, 236, 225, 0.4);
+    border-radius: 999px;
+  }
+
+  .burger span {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  @media (max-width: 900px) {
+    .nav {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 16, 13, 0.97);
+      display: grid;
+      place-items: center;
+      margin: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.35s var(--ease-out),
+        visibility 0.35s;
+    }
+
+    :global(.site-header.is-open) .nav {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .nav ul {
+      flex-direction: column;
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    .nav a {
+      font-size: var(--step-1);
+      letter-spacing: 0.2em;
+      opacity: 1;
+      padding-block: 0.7rem;
+    }
+
+    .burger {
+      display: flex;
+      position: relative;
+      z-index: 2;
+    }
+
+    :global(.site-header.is-open) .burger span:first-child {
+      transform: translateY(3.25px) rotate(45deg);
+    }
+
+    :global(.site-header.is-open) .burger span:last-child {
+      transform: translateY(-3.25px) rotate(-45deg);
+    }
+
+    .burger span {
+      transition: transform 0.3s var(--ease-out);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .brand img {
+      height: 34px;
+    }
+  }
+</style>
+
+<noscript>
+  <style>
+    @media (max-width: 900px) {
+      .nav {
+        position: static;
+        opacity: 1 !important;
+        visibility: visible !important;
+        background: none;
+        display: block;
+        margin-left: auto;
+        overflow-x: auto;
+      }
+      .nav ul {
+        flex-direction: row;
+        gap: 1rem;
+      }
+      .nav a {
+        font-size: 0.72rem;
+        white-space: nowrap;
+      }
+      .burger {
+        display: none !important;
+      }
+    }
+  </style>
+</noscript>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  const burger = document.querySelector('[data-burger]');
+  const nav = document.getElementById('main-nav');
+
+  const setOpen = (open: boolean) => {
+    header?.classList.toggle('is-open', open);
+    burger?.setAttribute('aria-expanded', String(open));
+    if (burger) {
+      burger.setAttribute(
+        'aria-label',
+        open
+          ? burger.dataset.closeLabel ?? 'Close menu'
+          : burger.dataset.openLabel ?? 'Open menu',
+      );
+    }
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+
+  burger?.addEventListener('click', (e) => {
+    e.preventDefault();
+    setOpen(!header?.classList.contains('is-open'));
+  });
+
+  nav?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => setOpen(false)),
+  );
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+</script>
